@@ -129,6 +129,8 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           python -c "import os,json; from model import VERSION; assert os.environ['RELEASE_TAG']=='v'+VERSION; assert json.load(open('release.json'))['version']==VERSION"
+          # A rename that leaves the updater behind would let whoever takes the old name ship releases.
+          python -c "import os; from self_update import REPOSITORY; assert os.environ['GITHUB_REPOSITORY']==REPOSITORY, 'self_update.REPOSITORY is not this repository'"
       - name: Build program-only package
         run: python release_bundle.py dist
       - name: Attest package provenance

@@ -25,7 +25,7 @@ from compat import (
     worker_start,
 )
 
-REPOSITORY = "fathorrosi-dev/youtube-downloader"
+REPOSITORY = "muhammadaranagaza/youtube-downloader"
 API = "https://api.github.com/repos/" + REPOSITORY
 SIGNER_WORKFLOW = REPOSITORY + "/.github/workflows/compatibility.yml"
 MAX_ARCHIVE = 100 * 1024 * 1024
