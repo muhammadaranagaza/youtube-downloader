@@ -242,16 +242,17 @@ class PinStatus(unittest.TestCase):
                 patch.object(self.pins, "REQUIREMENTS", requirements),
                 patch.object(self.pins, "LOCK", lock),
             ):
-                new_text, new_lock = self.pins.bump("2026.10.1", "0.9.0")
+                new_text, new_lock = self.pins.bump("2099.1.1", "99.0.0")
         before, after = text(BASE / "requirements.txt").splitlines(), new_text.splitlines()
+        pin = self.pins.current_pin(text(BASE / "requirements.txt"))
         self.assertEqual(
             [(a, b) for a, b in zip(before, after, strict=True) if a != b],
-            [("yt-dlp[default]==2026.8.19", "yt-dlp[default]==2026.10.1")],
+            [(f"yt-dlp[default]=={pin}", "yt-dlp[default]==2099.1.1")],
         )
         old_lock = text(BASE / "requirements.lock").splitlines()
         changed = [(a, b) for a, b in zip(old_lock, new_lock.splitlines(), strict=True) if a != b]
         self.assertEqual(
-            [b.split(" ")[0] for _, b in changed], ["yt-dlp==2026.10.1", "yt-dlp-ejs==0.9.0"]
+            [b.split(" ")[0] for _, b in changed], ["yt-dlp==2099.1.1", "yt-dlp-ejs==99.0.0"]
         )
 
     def test_the_lock_must_have_the_line_to_change(self):

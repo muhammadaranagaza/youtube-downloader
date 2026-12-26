@@ -4,6 +4,7 @@ it cannot, a refusal is reported as that (waiting does not help) and not as a ra
 
 import io
 import os
+import re
 import sys
 import tempfile
 import threading
@@ -270,10 +271,12 @@ class Words(unittest.TestCase):
 
     def test_curl_cffi_is_a_direct_requirement_with_a_pin_in_the_lock(self):
         requirements = (BASE / "requirements.txt").read_text(encoding="utf-8").split()
-        self.assertIn("curl-cffi==0.16.0", requirements)
+        direct = [line for line in requirements if line.startswith("curl-cffi==")]
+        self.assertEqual(len(direct), 1)
         lock = (BASE / "requirements.lock").read_text(encoding="utf-8")
-        for pin in ("curl-cffi==0.16.0", "cffi==2.1.1", "pycparser==3.0"):
-            self.assertRegex(lock, rf"(?m)^{pin} \\$")
+        self.assertRegex(lock, rf"(?m)^{re.escape(direct[0])} \\$")
+        for name in ("cffi", "pycparser"):
+            self.assertRegex(lock, rf"(?m)^{name}==[0-9.]+ \\$")
 
 
 def text_of(reason):
